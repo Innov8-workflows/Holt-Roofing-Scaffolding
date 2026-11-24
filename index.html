@@ -1216,12 +1216,22 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   clips.forEach(function(v){ v.muted = true; });
   play(clips[0]);
   /* fetch the other clips once the first is under way, so a phone does not decode them all at first paint */
-  clips[0].addEventListener('playing', function(){ clips.forEach(function(v){ if(v.preload !== 'auto'){ v.preload = 'auto'; v.load(); } }); }, {once:true});
+  /* once only, and never load() a clip that is playing or partway through: hv1 autoplays before this
+     script runs, so its first 'playing' event can be missed and the next one (the wrap back to hv1)
+     used to reload hv4 to its first frame while it was still on screen */
+  var warmed = false;
+  function warm(){
+    if(warmed) return; warmed = true;
+    clips.forEach(function(v){ if(v.preload !== 'auto' && v.paused && !v.currentTime){ v.preload = 'auto'; v.load(); } });
+  }
+  if(!clips[0].paused && clips[0].readyState >= 3) warm();
+  else clips[0].addEventListener('playing', warm, {once:true});
   function next(){
     fading = true;
     var out = clips[cur], n = (cur + 1) % clips.length, inc = clips[n];
     if(!inc.seeking && inc.readyState >= 1) inc.currentTime = 0;
     play(inc);
+    warm();
     out.classList.remove('top'); out.classList.add('under');
     inc.classList.add('top');
     cur = n;
