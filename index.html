@@ -145,7 +145,7 @@
 
   /* accreditation strip */
   .accred{background:var(--paper-2);border-bottom:1px solid var(--line)}
-  .accred-row{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;padding:30px 0}
+  .accred-row{display:flex;align-items:center;justify-content:center;gap:18px 30px;flex-wrap:wrap;padding:30px 0}
   .accred-label{font-family:var(--display);font-weight:700;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .accred-logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:.92rem;color:var(--ink);transition:transform .2s}
   .accred-logo:hover{transform:translateY(-2px)}
@@ -307,7 +307,10 @@
   .acc-card--award{border-color:rgba(244,180,0,.45);background:rgba(244,180,0,.07)}
   .acc-card--award:hover{border-color:rgba(244,180,0,.75);background:rgba(244,180,0,.11)}
   .acc-award-logo{width:190px!important;height:108px!important;object-fit:contain}
+  /* five cards since Google joined them (2026-12-02): one row on a desktop, two by two with the last centred on a tablet */
+  @media(min-width:1101px){.acc-grid{grid-template-columns:repeat(5,1fr);gap:14px}.acc-grid .acc-card{padding:30px 16px 24px}.acc-award-logo{width:170px!important}}
   @media(max-width:1100px){.acc-grid{grid-template-columns:repeat(2,1fr);max-width:760px;margin-left:auto;margin-right:auto}}
+  @media(min-width:641px) and (max-width:1100px){.acc-grid .acc-card:last-child:nth-child(odd){grid-column:1 / -1;width:calc(50% - 8px);justify-self:center}}
   .acc-card{display:flex;flex-direction:column;align-items:center;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:32px 24px 26px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform .25s,border-color .25s,background .25s}
   .acc-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
   .acc-card img{width:108px;height:108px;object-fit:contain;margin-bottom:18px}
@@ -615,6 +618,8 @@
     <a class="accred-logo" href="https://www.checkatrade.com/trades/holtroofingltd" target="_blank" rel="noopener"><img src="img/badge-checkatrade.webp" alt="" width="54" height="54">Checkatrade</a>
     <a class="accred-logo" href="https://www.trustatrader.com/traders/holt-roofing-ltd-roofers-roofing-derby-north-east" target="_blank" rel="noopener"><img src="img/badge-trustatrader.webp" alt="" width="54" height="54">TrustATrader</a>
     <a class="accred-logo" href="https://apps.derbyshire.gov.uk/applications/trusted-trader/profile.asp?tid=79947&amp;d=20&amp;p=DE556BS&amp;q=roofingtitle%20equals" target="_blank" rel="noopener"><img src="img/badge-trusted-trader.webp" alt="" width="54" height="54">Trusted Trader</a>
+    <span class="accred-label">Rated by customers on</span>
+    <a class="accred-logo" href="https://www.google.com/maps?cid=9903009816031652281" target="_blank" rel="noopener"><img src="img/badge-google.svg" alt="" width="54" height="54">Google</a>
   </div>
 </section>
 
@@ -812,7 +817,7 @@
     <h2 class="h-sec">What Our Customers Say</h2>
     <p class="lead">Real reviews from Google and Checkatrade, word for word.</p>
     <div class="rev-score">
-      <a class="rev-sc" href="https://www.google.com/maps?cid=9903009816031652281" target="_blank" rel="noopener"><span class="rev-sc-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span><div><b>4.9<small>/5</small></b><span>37 reviews on Google</span></div></a>
+      <a class="rev-sc" href="https://www.google.com/maps?cid=9903009816031652281" target="_blank" rel="noopener"><span class="rev-sc-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span><div><b>4.8<small>/5</small></b><span>37 reviews on Google</span></div></a>
       <a class="rev-sc" href="https://www.checkatrade.com/trades/holtroofingltd/reviews" target="_blank" rel="noopener"><img src="img/badge-checkatrade.webp" alt="" width="42" height="42"><div><b>10<small>/10</small></b><span>44 reviews on Checkatrade</span></div></a>
       <a class="rev-sc" href="https://www.trustatrader.com/traders/holt-roofing-ltd-roofers-roofing-derby-north-east" target="_blank" rel="noopener"><img src="img/badge-trustatrader.webp" alt="" width="42" height="42"><div><b>4.92<small>/5</small></b><span>25 reviews on TrustATrader</span></div></a>
     </div>
@@ -863,6 +868,13 @@
         <h3>Trusted Trader</h3>
         <div class="acc-stat">Derbyshire County Council</div>
         <p>Listed on the council's own Trusted Trader scheme since May 2025, which helps local residents find reputable tradespeople.</p>
+        <span class="acc-link">View our profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+      </a>
+      <a class="acc-card" href="https://www.google.com/maps?cid=9903009816031652281" target="_blank" rel="noopener">
+        <img src="img/badge-google.svg" alt="Google logo" width="108" height="108" loading="lazy">
+        <h3>Google</h3>
+        <div class="acc-stat">4.8 out of 5 from 37 reviews</div>
+        <p>Reviews left by our customers on our Google Business Profile, word for word.</p>
         <span class="acc-link">View our profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
       </a>
     </div>
@@ -1043,7 +1055,7 @@
     <div class="foot-accred">
       <span style="font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#888;margin-right:8px">Awards and Accreditations</span>
       <a class="aw" href="https://mylocalawards.co.uk/businesses/holt-roofing-ltd" target="_blank" rel="noopener" aria-label="Roofing Business of the Year, East Midlands 2026, My Local Awards"><img src="img/award-mla-2026.webp" alt="" width="133" height="48" loading="lazy"></a>
-      <a class="al" href="https://www.checkatrade.com/trades/holtroofingltd" target="_blank" rel="noopener" aria-label="Holt Roofing Ltd on Checkatrade"><img src="img/badge-checkatrade.webp" alt="" width="46" height="46" loading="lazy"></a><a class="al" href="https://www.trustatrader.com/traders/holt-roofing-ltd-roofers-roofing-derby-north-east" target="_blank" rel="noopener" aria-label="Holt Roofing Ltd on TrustATrader"><img src="img/badge-trustatrader.webp" alt="" width="46" height="46" loading="lazy"></a><a class="al" href="https://apps.derbyshire.gov.uk/applications/trusted-trader/profile.asp?tid=79947&amp;d=20&amp;p=DE556BS&amp;q=roofingtitle%20equals" target="_blank" rel="noopener" aria-label="Holt Roofing Ltd on Derbyshire County Council Trusted Trader"><img src="img/badge-trusted-trader.webp" alt="" width="46" height="46" loading="lazy"></a>
+      <a class="al" href="https://www.checkatrade.com/trades/holtroofingltd" target="_blank" rel="noopener" aria-label="Holt Roofing Ltd on Checkatrade"><img src="img/badge-checkatrade.webp" alt="" width="46" height="46" loading="lazy"></a><a class="al" href="https://www.trustatrader.com/traders/holt-roofing-ltd-roofers-roofing-derby-north-east" target="_blank" rel="noopener" aria-label="Holt Roofing Ltd on TrustATrader"><img src="img/badge-trustatrader.webp" alt="" width="46" height="46" loading="lazy"></a><a class="al" href="https://apps.derbyshire.gov.uk/applications/trusted-trader/profile.asp?tid=79947&amp;d=20&amp;p=DE556BS&amp;q=roofingtitle%20equals" target="_blank" rel="noopener" aria-label="Holt Roofing Ltd on Derbyshire County Council Trusted Trader"><img src="img/badge-trusted-trader.webp" alt="" width="46" height="46" loading="lazy"></a><a class="al" href="https://www.google.com/maps?cid=9903009816031652281" target="_blank" rel="noopener" aria-label="Holt Roofing Ltd on Google"><img src="img/badge-google.svg" alt="" width="46" height="46" loading="lazy"></a>
     </div>
     <div class="foot-bottom">
       <span>&copy; <span id="yr"></span> Holt Roofing Ltd. All rights reserved.</span>

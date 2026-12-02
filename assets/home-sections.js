@@ -1,4 +1,5 @@
 if(document.querySelector(".case-frame video")){
+
 (function(){
   var vids = document.querySelectorAll('.case-frame video');
   if(!vids.length) return;
@@ -18,6 +19,7 @@ if(document.querySelector(".case-frame video")){
 })();
 }
 if(document.querySelector("#baSlider")){
+
 (function(){
   var s = document.getElementById('baSlider');
   if(!s) return;
@@ -59,6 +61,7 @@ if(document.querySelector("#baSlider")){
 })();
 }
 if(document.querySelector("#revTrack")){
+
 (function(){
   
   var reviews = [
